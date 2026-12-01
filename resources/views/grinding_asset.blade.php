@@ -1583,6 +1583,8 @@
                     $('#modalPrintQrCode').modal('show');
                 },
                 error: function(data, xhr, status){
+                    alert('No Data on PO Receive!');
+
                     console.log('Data: ' + data + "\n" + "XHR: " + xhr + "\n" + "Status: " + status);
                 }
             });

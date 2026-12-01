@@ -400,22 +400,11 @@ class GrindingController extends Controller
         ])
         ->where('id', $request->wipBasemoldId)
         ->get();
-
-
-        if($grinding_wip[0]->PR_number != null || $grinding_wip[0]->PR_number != 'N/A'){
-            $rapid_code_itemname_for_automation = RapidPOReceive::where('OrderNo',$grinding_wip[0]->PR_number)
-            // ->orWhere('OrderNo', $grinding_wip[0]->GR_number)
-            ->where('logdel', 0)
-            ->get();
-        }
-        else{
-            $rapid_code_itemname_for_automation = RapidPOReceive::where('OrderNo', $grinding_wip[0]->GR_number)
-            ->where('logdel', 0)
-            ->get();
-        }
         
-        
-        // return $rapid_code_itemname_for_automation;
+        $rapid_code_itemname_for_automation = RapidPOReceive::where('OrderNo', $grinding_wip[0]->GR_number)
+        ->orWhere('OrderNo',$grinding_wip[0]->PR_number)
+        ->where('logdel', 0)
+        ->get();
       
         $glued_wip = BasemoldWip::with([
             'basemold'
@@ -425,45 +414,22 @@ class GrindingController extends Controller
         ->get();
         $glued_wip = collect($glued_wip)->unique('fk_basemold_id')->flatten(1);
 
-
-        // return $glued_wip;
-      
         if(count($glued_wip)>1){
-            // return "glued";
             return response()->json([ 'glued' => $glued_wip, 'count' => 1, 'code_part' => $rapid_code_itemname_for_automation ]);
-
         }
         else{
-            // return "not";
-            return response()->json(['result' => $grinding_wip, 'count' => 0,  'code_part' => $rapid_code_itemname_for_automation]);
-
-
+            if($grinding_wip[0]->PR_number != '' || $grinding_wip[0]->PR_number != 'N/A' || $grinding_wip[0]->PR_number != null){
+                $collection = collect($rapid_code_itemname_for_automation)
+                ->where('OrderNo', $grinding_wip[0]->PR_number)->flatten(1);
+            }
+            else{
+                $collection = collect($rapid_code_itemname_for_automation)
+                ->where('OrderNo', $grinding_wip[0]->GR_number)->flatten(1);
+            }
+            return response()->json(['result' => $grinding_wip, 'count' => 0,  'code_part' => $collection]);
         }
-
-
-
     }
-
-    // public function getWipBasemoldInfoForTransaction(Request $request){
-        
-
-    //     $wip_transaction = WipTransaction::with([
-    //         'basemold',
-    //         'fgs'
-    //     ])
-    //     ->where('fk_basemold_id', $request->transacId)
-    //     ->orderBy('id', 'desc')
-    //     ->get();
-    //     // return $wip_transaction;
-    //     return DataTables::of($wip_transaction)
-    //     ->make(true);
-        
-       
-        
-     
-
-    // }
-
+    
     public function wipTransaction(Request $request){
         date_default_timezone_set('Asia/Manila');
 
