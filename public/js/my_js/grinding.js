@@ -207,6 +207,7 @@ function getWipBasemoldInfo(wipBasemoldId){
                 $('#transactionIdForTable').val(response['glued'][0]['id']);
                 $('#transactionIdForTable1').val(response['glued'][1]['id']);
                 let gluedEOH = parseInt(response['glued'][0]['EOH']) + parseInt(response['glued'][1]['EOH']);
+                console.log(gluedEOH);
                 $('#transaction-eoh-id').val(gluedEOH);
                 $('#transaction-next-eoh-id').val(gluedEOH);
 

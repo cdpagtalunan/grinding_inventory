@@ -402,18 +402,22 @@ class GrindingController extends Controller
         ->get();
 
 
-        if($grinding_wip[0]->PR_number != null || $grinding_wip[0]->PR_number != 'N/A'){
-            $rapid_code_itemname_for_automation = RapidPOReceive::where('OrderNo',$grinding_wip[0]->PR_number)
-            // ->orWhere('OrderNo', $grinding_wip[0]->GR_number)
-            ->where('logdel', 0)
-            ->get();
-        }
-        else{
-            $rapid_code_itemname_for_automation = RapidPOReceive::where('OrderNo', $grinding_wip[0]->GR_number)
-            ->where('logdel', 0)
-            ->get();
-        }
+        // if($grinding_wip[0]->PR_number != null || $grinding_wip[0]->PR_number != 'N/A'){
+        //     $rapid_code_itemname_for_automation = RapidPOReceive::where('OrderNo',$grinding_wip[0]->PR_number)
+        //     // ->orWhere('OrderNo', $grinding_wip[0]->GR_number)
+        //     ->where('logdel', 0)
+        //     ->get();
+        // }
+        // else{
+        //     $rapid_code_itemname_for_automation = RapidPOReceive::where('OrderNo', $grinding_wip[0]->GR_number)
+        //     ->where('logdel', 0)
+        //     ->get();
+        // }
         
+        $rapid_code_itemname_for_automation = RapidPOReceive::where('OrderNo', $grinding_wip[0]->GR_number)
+        ->orWhere('OrderNo',$grinding_wip[0]->PR_number)
+        ->where('logdel', 0)
+        ->get();
         
         // return $rapid_code_itemname_for_automation;
       
@@ -431,17 +435,11 @@ class GrindingController extends Controller
         if(count($glued_wip)>1){
             // return "glued";
             return response()->json([ 'glued' => $glued_wip, 'count' => 1, 'code_part' => $rapid_code_itemname_for_automation ]);
-
         }
         else{
             // return "not";
             return response()->json(['result' => $grinding_wip, 'count' => 0,  'code_part' => $rapid_code_itemname_for_automation]);
-
-
         }
-
-
-
     }
 
     // public function getWipBasemoldInfoForTransaction(Request $request){
