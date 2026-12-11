@@ -20,7 +20,7 @@ use Maatwebsite\Excel\Concerns\Exportable;
 
 
 
-class UsersExport implements  FromView, WithTitle, WithEvents
+class UsersExports implements  FromView, WithTitle, WithEvents
 {
     /**
     * @return \Illuminate\Support\Collection

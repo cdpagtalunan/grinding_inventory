@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel; 
-use App\Exports\UsersExport;
+use App\Exports\UsersExports;
 
 use App\Model\BasemoldWip;
 use App\Model\FgsRecieve;
@@ -101,6 +101,6 @@ class InvExcelController extends Controller
         
         // return $get_basemoldwip;
         $date = date('Ymd',strtotime(NOW()));
-        return Excel::download(new UsersExport($wip_basemold2,$get_fgs2,$get_rework_visual2), 'Inventory data (GRINDING) - '.$date.'.xlsx');
+        return Excel::download(new UsersExports($wip_basemold2,$get_fgs2,$get_rework_visual2), 'Inventory data (GRINDING) - '.$date.'.xlsx');
     }
 }
